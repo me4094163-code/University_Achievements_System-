@@ -1,0 +1,44 @@
+{
+  "generated_at_utc": "2026-12-10T14:35:11.493409+00:00",
+  "total_input_articles": 971,
+  "valid_articles": 971,
+  "invalid_articles": 0,
+  "duplicate_articles": 0,
+  "missing_dates": 1,
+  "missing_titles": 0,
+  "empty_content": 0,
+  "articles_per_university": {
+    "جامعة جنوب الوادي": 299,
+    "جامعة جنوب الوادي الأهلية": 672
+  },
+  "outputs": {
+    "svu_cleaned": "A:\\University_Achievements_System\\data\\cleaned\\svu_cleaned.json",
+    "svnu_cleaned": "A:\\University_Achievements_System\\data\\cleaned\\svnu_cleaned.json"
+  },
+  "universities": {
+    "svu": {
+      "university": "جامعة جنوب الوادي",
+      "input_articles": 299,
+      "valid_articles": 299,
+      "invalid_articles": 0,
+      "duplicate_articles": 0,
+      "missing_dates": 0,
+      "missing_titles": 0,
+      "empty_content": 0,
+      "invalid_details": [],
+      "duplicate_urls_sample": []
+    },
+    "svnu": {
+      "university": "جامعة جنوب الوادي الأهلية",
+      "input_articles": 672,
+      "valid_articles": 672,
+      "invalid_articles": 0,
+      "duplicate_articles": 0,
+      "missing_dates": 1,
+      "missing_titles": 0,
+      "empty_content": 0,
+      "invalid_details": [],
+      "duplicate_urls_sample": []
+    }
+  }
+}

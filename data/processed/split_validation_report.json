@@ -1,0 +1,22 @@
+{
+  "generated_at_utc": "2026-12-10T14:43:33.922434+00:00",
+  "original_total_documents": 971,
+  "government_document_count": 299,
+  "national_document_count": 672,
+  "unclassified_document_count": 0,
+  "duplicate_document_count": 0,
+  "missing_source_urls": 0,
+  "empty_content_documents": 0,
+  "all_required_fields_preserved": true,
+  "count_sum_matches_original": true,
+  "isolation_checks": {
+    "government_contains_no_national_articles": true,
+    "national_contains_no_government_articles": true
+  },
+  "files": {
+    "backup_combined_file": "A:\\University_Achievements_System\\data\\processed\\university_documents.jsonl",
+    "government_documents": "A:\\University_Achievements_System\\data\\processed\\government\\government_documents.jsonl",
+    "national_documents": "A:\\University_Achievements_System\\data\\processed\\national\\national_documents.jsonl",
+    "unclassified_documents": "A:\\University_Achievements_System\\data\\processed\\unclassified\\unclassified_documents.jsonl"
+  }
+}
