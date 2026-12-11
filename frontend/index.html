@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>منصة إنجازات الجامعات</title>
+<meta name="description" content="مساعد ذكي يجاوب من أخبار جامعة جنوب الوادي وجامعة جنوب الوادي الأهلية، مع مصادر كل إجابة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#06141b; --bg2:#0b222c; --card:rgba(255,255,255,.055); --line:rgba(255,255,255,.12);
+  --tx:#eaf6f6; --mut:#8fb0b6; --teal:#2fe0c8; --gold:#f5c76a; --blue:#4aa3ff; --btn:#06141b;
+  --r:22px;
+}
+@media (prefers-color-scheme:light){
+  :root{--bg:#f2f8f8;--bg2:#e1eff0;--card:rgba(255,255,255,.78);--line:rgba(6,40,50,.12);--tx:#0a2630;--mut:#52737a;--teal:#0f9f8e;--gold:#b9801c;--blue:#1f6fd1;--btn:#fff}
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:"Readex Pro",system-ui,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--tx);line-height:1.8;min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(60vw 50vh at 85% -5%,color-mix(in srgb,var(--teal) 30%,transparent),transparent 70%),
+  radial-gradient(50vw 45vh at 5% 10%,color-mix(in srgb,var(--blue) 26%,transparent),transparent 70%),
+  radial-gradient(40vw 40vh at 50% 105%,color-mix(in srgb,var(--gold) 16%,transparent),transparent 70%)}
+main{max-width:1060px;margin:auto;padding:0 20px 60px}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+
+/* hero */
+header{padding:72px 0 36px;text-align:center}
+.logo{display:inline-flex;align-items:center;gap:10px;padding:6px 16px;border:1px solid var(--line);border-radius:99px;background:var(--card);backdrop-filter:blur(10px);font-size:.85rem;color:var(--mut)}
+.logo i{width:9px;height:9px;border-radius:50%;background:var(--teal);box-shadow:0 0 12px var(--teal)}
+h1{font-size:clamp(2.2rem,6.4vw,4.4rem);font-weight:700;line-height:1.25;margin:22px 0 14px;letter-spacing:-.01em;
+  background:linear-gradient(100deg,var(--tx) 25%,var(--teal) 62%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{max-width:560px;margin:auto;color:var(--mut);font-weight:300;font-size:1.08rem}
+.stats{display:flex;justify-content:center;gap:clamp(22px,6vw,64px);margin-top:34px;flex-wrap:wrap}
+.stat b{display:block;font-size:2.3rem;font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums}
+.stat span{color:var(--mut);font-size:.9rem}
+
+/* ask box with glowing edge */
+@property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
+.ask{position:relative;border-radius:var(--r);padding:2px;background:conic-gradient(from var(--a),var(--teal),var(--blue),var(--gold),var(--teal));animation:spin 7s linear infinite;box-shadow:0 20px 70px -20px color-mix(in srgb,var(--teal) 55%,transparent)}
+@keyframes spin{to{--a:360deg}}
+.ask-in{background:var(--bg2);border-radius:calc(var(--r) - 2px);padding:22px}
+label{display:block;font-weight:500;margin-bottom:10px}
+textarea{width:100%;min-height:96px;resize:vertical;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 70%,transparent);font-size:1.05rem}
+textarea::placeholder,input::placeholder{color:var(--mut)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chips{margin:14px 0}
+.chip{cursor:pointer;border:1px solid var(--line);background:var(--card);padding:6px 14px;border-radius:99px;font-size:.88rem;color:var(--mut);transition:.2s}
+.chip:hover{color:var(--tx);border-color:var(--teal);transform:translateY(-1px)}
+select,input[type=search],#api{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:11px 14px}
+select option{background:var(--bg2);color:var(--tx)}
+#go{cursor:pointer;border:0;border-radius:14px;padding:12px 34px;font-weight:600;font-size:1.02rem;color:var(--btn);background:linear-gradient(120deg,var(--teal),var(--gold));transition:.2s}
+#go:hover{filter:brightness(1.08);transform:translateY(-1px)}
+#go:disabled{opacity:.55;cursor:wait;transform:none}
+details{margin-top:16px;color:var(--mut);font-size:.9rem}
+summary{cursor:pointer}
+
+/* answer */
+#answer{display:none;margin-top:18px;padding:20px 22px;border-radius:16px;background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--teal);font-size:1.04rem;line-height:2}
+#answer ul{padding-inline-start:22px;margin:8px 0}
+#answer .srcs{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font-size:.9rem}
+#answer .srcs a{color:var(--teal);text-decoration:none}
+#answer .srcs a:hover{text-decoration:underline}
+.meta{color:var(--mut);font-size:.82rem}
+.dots{display:inline-flex;gap:5px;vertical-align:middle;margin-inline-start:8px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--teal);animation:b 1s infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,80%,100%{opacity:.25;transform:scale(.7)}40%{opacity:1;transform:scale(1)}}
+
+/* news */
+h2{font-size:1.7rem;font-weight:600;margin:64px 0 18px}
+.tabs{display:flex;gap:6px;padding:4px;border:1px solid var(--line);border-radius:99px;background:var(--card)}
+.tabs button{cursor:pointer;border:0;background:none;padding:8px 18px;border-radius:99px;color:var(--mut);transition:.2s}
+.tabs button[aria-pressed=true]{background:var(--tx);color:var(--bg)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:22px}
+.item{display:flex;flex-direction:column;gap:8px;padding:20px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);transition:.25s}
+.item:hover{transform:translateY(-4px);border-color:var(--teal);box-shadow:0 16px 40px -22px var(--teal)}
+.item a{font-weight:600;line-height:1.7;text-decoration:none}
+.item a:hover{color:var(--teal)}
+.item p{color:var(--mut);font-size:.9rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tag{display:inline-block;margin-inline-end:10px;padding:1px 12px;border-radius:99px;font-size:.78rem;color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent)}
+#more{display:none;margin:28px auto 0;cursor:pointer;padding:11px 32px;border-radius:99px;border:1px solid var(--line);background:var(--card)}
+#more:hover{border-color:var(--teal)}
+footer{text-align:center;padding:30px 20px 46px;color:var(--mut);font-size:.88rem}
+@media(max-width:560px){header{padding-top:46px}.ask-in{padding:16px}#go{width:100%}.tabs{width:100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.ask{animation:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <span class="logo"><i></i>مدعوم بالذكاء الاصطناعي</span>
+  <h1>اسأل عن إنجازات جامعتك</h1>
+  <p class="sub">مساعد ذكي بيجاوب من أخبار جامعة جنوب الوادي وجامعة جنوب الوادي الأهلية الرسمية، ومعاه مصدر كل إجابة.</p>
+  <div class="stats">
+    <div class="stat"><b id="sTotal">0</b><span>خبر</span></div>
+    <div class="stat"><b id="sSvu">0</b><span>جامعة جنوب الوادي</span></div>
+    <div class="stat"><b id="sSvnu">0</b><span>الجامعة الأهلية</span></div>
+  </div>
+</header>
+
+<section class="ask" aria-label="اسأل المساعد"><div class="ask-in">
+  <label for="q">سؤالك</label>
+  <textarea id="q" placeholder="مثلًا: إيه أحدث إنجازات الجامعة؟"></textarea>
+  <div class="row chips" id="chips"></div>
+  <div class="row">
+    <button id="go">اسأل</button>
+    <select id="uni" aria-label="الجامعة"><option value="auto">تحديد تلقائي</option><option value="svu">جنوب الوادي</option><option value="svnu">الأهلية</option></select>
+  </div>
+  <div id="answer" aria-live="polite"></div>
+  <details><summary>إعدادات الخادم</summary><div class="row" style="margin-top:10px"><input id="api" style="flex:1" placeholder="https://your-api.example.com" dir="ltr"><button id="save" class="chip">حفظ</button></div></details>
+</div></section>
+
+<h2>آخر الأخبار</h2>
+<div class="row"><input id="search" type="search" placeholder="ابحث في الأخبار…" style="flex:1;min-width:200px">
+<div class="tabs" id="tabs"><button aria-pressed="true" data-u="">الكل</button><button aria-pressed="false" data-u="SVU">جنوب الوادي</button><button aria-pressed="false" data-u="SVNU">الأهلية</button></div></div>
+<div class="list" id="list"></div>
+<button id="more">عرض المزيد</button>
+</main>
+<footer>إجابات مبنية على الأخبار الرسمية للجامعات، مع ذكر المصدر</footer>
+
+<script>
+const DEFAULT_API = ""; // ضع رابط الـ API هنا بعد رفعه
+const $ = id => document.getElementById(id);
+const store = { get(k){try{return localStorage.getItem(k)}catch{return null}}, set(k,v){try{localStorage.setItem(k,v)}catch{}} };
+let API = new URLSearchParams(location.search).get("api") || store.get("api") || DEFAULT_API;
+$("api").value = API;
+$("save").onclick = () => { API = $("api").value.trim().replace(/\/$/,""); store.set("api", API); };
+const names = {SVU:"جنوب الوادي", SVNU:"الأهلية"};
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const md = t => esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/^\s*[-*•]\s+(.+)$/gm,"<li>$1</li>").replace(/(<li>.*<\/li>\n?)+/g,m=>"<ul>"+m.replace(/\n/g,"")+"</ul>").replace(/^#{1,4}\s*(.+)$/gm,"<b>$1</b>");
+
+["إيه أحدث إنجازات الجامعة؟","هل في مسابقات فاز فيها طلاب؟","أخبار البحث العلمي والنشر الدولي"].forEach(t=>{
+  const b=document.createElement("button");b.className="chip";b.textContent=t;b.onclick=()=>{$("q").value=t;ask()};$("chips").append(b);
+});
+
+async function ask(){
+  const question = $("q").value.trim(); const box = $("answer");
+  if (question.length < 2) return;
+  box.style.display = "block";
+  if (!API){ box.textContent = "لازم تحط رابط الخادم الأول من «إعدادات الخادم»."; return; }
+  $("go").disabled = true; box.innerHTML = 'بدور في الأخبار<span class="dots"><i></i><i></i><i></i></span>';
+  try{
+    const r = await fetch(API + "/ask", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({question, university:$("uni").value})});
+    const data = await r.json();
+    if (!r.ok) throw new Error(r.status===429 ? "طلبات كتير، استنى دقيقة وجرب تاني." : (data.detail || r.status));
+    const src = (data.sources||[]).map(s => `<li>${s.url?`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`:esc(s.title)} <span class="meta">${esc(s.date||"")}</span></li>`).join("");
+    box.innerHTML = md(data.answer) + (src ? `<div class="srcs"><div class="meta">المصادر</div><ul>${src}</ul></div>` : "");
+  }catch(e){ box.textContent = "حصل خطأ: " + e.message; }
+  finally{ $("go").disabled = false; }
+}
+$("go").onclick = ask;
+$("q").addEventListener("keydown", e => { if (e.key==="Enter" && (e.ctrlKey||e.metaKey)) ask(); });
+
+let news = [], filtered = [], shown = 0, uni = "";
+const norm = s => (s||"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي");
+function render(reset){
+  if (reset){ shown = 0; $("list").innerHTML = ""; }
+  const part = filtered.slice(shown, shown += 18);
+  $("list").insertAdjacentHTML("beforeend", part.map(n => `<article class="item"><div class="meta"><span class="tag">${names[n.u]||n.u}</span>${esc(n.d||"")}</div><a href="${esc(n.l)}" target="_blank" rel="noopener">${esc(n.t)}</a><p>${esc(n.x)}…</p></article>`).join("") || (reset ? '<p class="meta">مفيش نتائج.</p>' : ""));
+  $("more").style.display = shown < filtered.length ? "block" : "none";
+}
+function apply(){
+  const q = norm($("search").value.trim());
+  filtered = news.filter(n => (!uni || n.u===uni) && (!q || norm(n.t+" "+n.x).includes(q)));
+  render(true);
+}
+$("search").oninput = apply; $("more").onclick = () => render(false);
+$("tabs").onclick = e => { const b=e.target.closest("button"); if(!b) return; uni=b.dataset.u; [...$("tabs").children].forEach(x=>x.setAttribute("aria-pressed", x===b)); apply(); };
+
+function count(el, to){
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches){ el.textContent = to; return; }
+  const t0 = performance.now();
+  (function f(t){ const p = Math.min((t-t0)/1200,1); el.textContent = Math.round(to*(1-Math.pow(1-p,3))); if(p<1) requestAnimationFrame(f); })(t0);
+}
+fetch("news.json").then(r=>r.json()).then(d=>{
+  news=d; count($("sTotal"),d.length); count($("sSvu"),d.filter(n=>n.u==="SVU").length); count($("sSvnu"),d.filter(n=>n.u==="SVNU").length); apply();
+}).catch(()=>$("list").innerHTML='<p class="meta">تعذر تحميل الأخبار.</p>');
+</script>
+</body>
+</html>
