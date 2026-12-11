@@ -1,0 +1,10 @@
+# Raw scraped data (not versioned)
+data/raw/
+# Python caches
+__pycache__/
+*.pyc
+# Virtualenv
+.venv/
+venv/
+# Local credentials and settings
+.env
